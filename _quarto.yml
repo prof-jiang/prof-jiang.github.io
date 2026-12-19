@@ -8,9 +8,10 @@ website:
   search: false
   navbar:
     pinned: true
+    logo: assets/hanzi.png
     background: white
     right:
-      - text: Main site
+      - text: Main Site
         href: https://sites.google.com/view/profjiang
       - text: Articles
         href: index.qmd

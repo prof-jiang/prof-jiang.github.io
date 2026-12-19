@@ -8,11 +8,18 @@ a { color:var(--ink); text-underline-offset:.16em }
 #quarto-header .navbar { background:white; padding:0; min-height:54px; border:0 }
 #quarto-header .nav-link:hover, #quarto-header .nav-link.active { text-decoration:underline; text-underline-offset:6px }
 .navbar-container { max-width:none; margin:auto }
-#quarto-header .navbar-brand { font: 15px var(--sans); letter-spacing:.09em; text-transform:uppercase; color:#605e5a }
+#quarto-header .navbar-brand { font: 18px var(--sans); color:#605e5a }
 #quarto-header .nav-link { color:#282828; font:15px var(--sans) }
 main.content { font:17px/1.6 var(--serif); min-width:0; overflow-wrap:anywhere }
 .reading main { padding-bottom:calc(100dvh - 215px) }
-.reading main > section { max-width:660px; margin-inline:auto; width:100% }
+/* Margin notes require the full Quarto grid. Constrain only its body cells. */
+.reading main > section:not(.page-full),
+.reading main > section.page-full > :not(.column-margin,.page-full) {
+  max-width:660px;
+  margin-inline:auto;
+  width:100%;
+  min-width:0;
+}
 #title-block-header { margin:1.3rem auto 2.8rem; max-width:710px }
 main h1.title { font:600 30px/1.4 var(--serif); text-wrap:balance; color:inherit; margin:0 0 .55rem }
 .reading .description { font:italic 18px/1.55 var(--serif); color:#57534f }
@@ -58,7 +65,7 @@ main h1.title { font:600 30px/1.4 var(--serif); text-wrap:balance; color:inherit
 #TOC li ul { margin-left:14px }
 #TOC li ul[data-open=true] { display:block!important }
 #TOC li ul[data-open=false] { display:none!important }
-#TOC li:has(> button) > a { padding-right:32px }
+#TOC li:has(> button) > a.nav-link { padding-right:32px }
 #TOC button, .contents-toggle { background:white; border:0; color:#504945 }
 #TOC button { position:absolute; right:0; top:3px; width:30px; height:30px; background:transparent }
 #TOC button::after, .contents-toggle::after { content:""; display:inline-block; width:8px; height:8px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(-45deg) }
@@ -107,3 +114,8 @@ main .quarto-listing div.quarto-post a { color:inherit!important; font:inherit }
 }
 .reading main math[display="block"] { min-width:max-content }
 .reading main math:not([display="block"]) { overflow:visible }
+#quarto-header .navbar-logo { max-height:39px; height:39px; width:auto }
+@media(max-width:480px) {
+  #quarto-header .navbar-logo { height:28px }
+  #quarto-header .navbar-brand { font-size:15px }
+}
