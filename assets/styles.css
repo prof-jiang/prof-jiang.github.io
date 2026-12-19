@@ -1,6 +1,6 @@
 body {
-  --serif: "Iowan Old Style BT","Iowan Old Style","Palatino Linotype",Georgia,serif;
-  --sans: "GT America",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --serif: "Iowan Old Style BT",Georgia,serif;
+  --sans: "GT America",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   color:#282828;
   --ink:#505d68;
 }
@@ -9,7 +9,7 @@ a { color:var(--ink); text-underline-offset:.16em }
 #quarto-header .nav-link:hover, #quarto-header .nav-link.active { text-decoration:underline; text-underline-offset:6px }
 .navbar-container { max-width:none; margin:auto }
 #quarto-header .navbar-brand { font: 18px var(--sans); color:#605e5a }
-#quarto-header .nav-link { color:#282828; font:15px var(--sans) }
+#quarto-header .nav-link { color:#3c3836; font:15px var(--sans) }
 main.content { font:17px/1.6 var(--serif); min-width:0; overflow-wrap:anywhere }
 .reading main { padding-bottom:calc(100dvh - 215px) }
 /* Margin notes require the full Quarto grid. Constrain only its body cells. */
@@ -97,15 +97,21 @@ main h1.title { font:600 30px/1.4 var(--serif); text-wrap:balance; color:inherit
  .reading #quarto-sidebar.open { min-height:0!important }
 }
 /* The article index uses the same measure and heading scale as the notes. */
-body:not(.reading) main { width:100%; max-width:710px; margin-inline:auto }
+body:not(.reading) main { width:100%; max-width:660px; margin-inline:auto }
 .quarto-listing { max-width:660px; margin-inline:auto }
 .quarto-listing div.quarto-post { display:flex; flex-direction:column; gap:.4rem; padding:0 0 2rem; border:0 }
 .quarto-listing div.quarto-post > div { width:100%; padding:0; margin:0; flex:auto }
-.quarto-listing div.quarto-post .metadata { order:-1; font:14px/1.4 var(--sans); color:#686868 }
-.quarto-listing div.quarto-post h3.listing-title { font:600 23.2px/1.4 var(--serif); margin:0; text-wrap:balance }
-.quarto-listing div.quarto-post .listing-subtitle { font:italic 17px/1.6 var(--serif); color:#57534f; margin-top:.4rem }
+.quarto-listing div.quarto-post .metadata { order:-1; font:15px/1.4 var(--sans); color:#676767 }
+.quarto-listing div.quarto-post h3.listing-title { font:500 17px/1.5 var(--serif); margin:0; text-wrap:balance }
+.quarto-listing div.quarto-post .listing-subtitle, .reading #title-block-header .subtitle {
+  font:15px/1.5 var(--sans); color:#676767; margin-top:.4rem;
+}
+body:not(.reading) main h1.title { font:400 25.6px/1.4 var(--sans) }
+.reading .quarto-title-meta, .reading .quarto-title-meta-contents, .reading .quarto-title-authors { font:15px/1.5 var(--sans); color:#676767 }
 main .quarto-listing div.quarto-post a { color:inherit!important; font:inherit }
 .quarto-listing div.quarto-post:hover .listing-title a { text-decoration:underline; text-decoration-thickness:1px }
+
+.reading #title-block-header .quarto-title-meta-heading { font:12px/1.5 var(--sans); letter-spacing:.04em }
 
 /* Keep wide MathML equations inside the reading column. */
 .reading main p:has(math[display="block"]) {

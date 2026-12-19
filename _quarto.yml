@@ -18,6 +18,7 @@ website:
 format:
   html:
     theme: default
+    include-in-header: assets/favicon.html
     embed-resources: true
     css: assets/styles.css
     grid:
