@@ -1,0 +1,12 @@
+format:
+  html:
+    toc: true
+    toc-title: Contents
+    toc-location: left
+    toc-depth: 3
+    toc-expand: 1
+    smooth-scroll: false
+    html-math-method: mathjax
+    include-after-body: ../assets/reader.html
+reference-location: margin
+body-classes: reading

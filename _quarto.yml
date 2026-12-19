@@ -1,0 +1,23 @@
+project:
+  type: website
+  render:
+    - index.qmd
+    - articles/*.qmd
+website:
+  title: Zhengyang Jiang
+  search: false
+  navbar:
+    pinned: true
+    background: white
+    right:
+      - text: Articles
+        href: index.qmd
+format:
+  html:
+    theme: default
+    embed-resources: true
+    css: assets/styles.css
+    grid:
+      body-width: 762px
+      sidebar-width: 260px
+      margin-width: 260px

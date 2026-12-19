@@ -1,0 +1,9 @@
+---
+title: Articles
+listing:
+  contents: articles/*.qmd
+  sort: "date desc"
+  fields: [title, date, description, categories]
+  type: default
+  categories: false
+---
