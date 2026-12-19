@@ -110,4 +110,4 @@ body:not(.reading) h1, .quarto-listing .listing-title { font-family:Georgia,seri
   padding-block:.35em;
 }
 .reading main math[display="block"] { min-width:max-content }
-.reading main math:not([display="block"]) { max-width:100%; overflow-x:auto }
+.reading main math:not([display="block"]) { overflow:visible }
