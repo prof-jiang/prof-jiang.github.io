@@ -10,6 +10,8 @@ website:
     pinned: true
     background: white
     right:
+      - text: Main site
+        href: https://sites.google.com/view/profjiang
       - text: Articles
         href: index.qmd
 format:

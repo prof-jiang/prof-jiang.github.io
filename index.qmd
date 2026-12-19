@@ -3,7 +3,8 @@ title: Articles
 listing:
   contents: articles/*.qmd
   sort: "date desc"
-  fields: [title, date, description, categories]
+  fields: [title, date, subtitle]
+  date-format: "MMMM YYYY"
   type: default
   categories: false
 ---

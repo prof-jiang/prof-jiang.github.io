@@ -1,24 +1,20 @@
-body { color:#20272c; --ink:#153f69; }
-a { color:var(--ink); text-underline-offset:.16em }
-#quarto-header .navbar { background:white; border-bottom:1px solid #e4e8eb; padding:0; min-height:62px }
-.navbar-container { max-width:1300px; margin:auto }
-#quarto-header .navbar-brand { font: bold 21px Georgia,serif; color:#192e44 }
-#quarto-header .nav-link { font: 15px system-ui; color:#415367 }
-#quarto-header .nav-link:hover, #quarto-header .nav-link.active { color:#104f86; text-decoration:underline; text-underline-offset:6px }
-.reading {
+body {
   --serif: "Iowan Old Style BT","Iowan Old Style","Palatino Linotype",Georgia,serif;
   --sans: "GT America",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
   color:#282828;
   --ink:#505d68;
 }
-.reading #quarto-header .navbar { min-height:54px; border:0 }
-.reading .navbar-container { max-width:none }
-.reading #quarto-header .navbar-brand { font: 15px var(--sans); letter-spacing:.09em; text-transform:uppercase; color:#605e5a }
-.reading #quarto-header .nav-link { color:#282828; font:15px var(--sans) }
-.reading main { font:17px/1.6 var(--serif); min-width:0; overflow-wrap:anywhere; padding-bottom:calc(100dvh - 215px) }
+a { color:var(--ink); text-underline-offset:.16em }
+#quarto-header .navbar { background:white; padding:0; min-height:54px; border:0 }
+#quarto-header .nav-link:hover, #quarto-header .nav-link.active { text-decoration:underline; text-underline-offset:6px }
+.navbar-container { max-width:none; margin:auto }
+#quarto-header .navbar-brand { font: 15px var(--sans); letter-spacing:.09em; text-transform:uppercase; color:#605e5a }
+#quarto-header .nav-link { color:#282828; font:15px var(--sans) }
+main.content { font:17px/1.6 var(--serif); min-width:0; overflow-wrap:anywhere }
+.reading main { padding-bottom:calc(100dvh - 215px) }
 .reading main > section { max-width:660px; margin-inline:auto; width:100% }
-.reading #title-block-header { margin:1.3rem auto 2.8rem; max-width:710px }
-.reading h1.title { font:600 30px/1.4 var(--serif); text-wrap:balance; color:inherit; margin:0 0 .55rem }
+#title-block-header { margin:1.3rem auto 2.8rem; max-width:710px }
+main h1.title { font:600 30px/1.4 var(--serif); text-wrap:balance; color:inherit; margin:0 0 .55rem }
 .reading .description { font:italic 18px/1.55 var(--serif); color:#57534f }
 .reading .description p, .reading .quarto-title-meta:empty { margin:0 }
 .reading main section > :is(h1,h2,h3) { font:600 23.2px/1.4 var(--serif); color:inherit; margin:2em 0 .7em; border:0; padding:0 }
@@ -93,16 +89,16 @@ a { color:var(--ink); text-underline-offset:.16em }
  .reading main section[id] { scroll-margin-top:calc(var(--bar,62px) + 60px) }
  .reading #quarto-sidebar.open { min-height:0!important }
 }
-body:not(.reading) main { max-width:760px; width:100%; margin:3rem auto }
-body:not(.reading) h1, .quarto-listing .listing-title { font-family:Georgia,serif; color:#152d44 }
-.quarto-listing .listing-title { font-size:1.5rem; font-weight:bold }
-.quarto-listing .listing-description { font:18px/1.55 Georgia,serif; color:#425465 }
-.quarto-listing .quarto-post { border-top:1px solid #dce2e7; padding-top:1.6rem; margin-top:2rem }
-.quarto-listing .quarto-post .metadata:empty { display:none }
-.quarto-listing div.quarto-post { display:block }
-.quarto-listing div.quarto-post > div { width:100%; padding-inline:0; margin-inline:0 }
-.quarto-listing div.quarto-post h3.listing-title a { color:#152d44; font-weight:bold }
-
+/* The article index uses the same measure and heading scale as the notes. */
+body:not(.reading) main { width:100%; max-width:710px; margin-inline:auto }
+.quarto-listing { max-width:660px; margin-inline:auto }
+.quarto-listing div.quarto-post { display:flex; flex-direction:column; gap:.4rem; padding:0 0 2rem; border:0 }
+.quarto-listing div.quarto-post > div { width:100%; padding:0; margin:0; flex:auto }
+.quarto-listing div.quarto-post .metadata { order:-1; font:14px/1.4 var(--sans); color:#686868 }
+.quarto-listing div.quarto-post h3.listing-title { font:600 23.2px/1.4 var(--serif); margin:0; text-wrap:balance }
+.quarto-listing div.quarto-post .listing-subtitle { font:italic 17px/1.6 var(--serif); color:#57534f; margin-top:.4rem }
+main .quarto-listing div.quarto-post a { color:inherit!important; font:inherit }
+.quarto-listing div.quarto-post:hover .listing-title a { text-decoration:underline; text-decoration-thickness:1px }
 
 /* Keep wide MathML equations inside the reading column. */
 .reading main p:has(math[display="block"]) {
