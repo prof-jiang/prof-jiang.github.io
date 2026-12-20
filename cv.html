@@ -2508,12 +2508,25 @@ vertical-align: -.125em;
     "search-label": "Search"
   }
 }</script>
+<script>
+(() => {
+  // Never load analytics in local files, Quarto preview or other copies.
+  if (location.origin !== 'https://prof-jiang.github.io') return;
+  const tracker = document.createElement('script');
+  tracker.dataset.goatcounter = 'https://profjiang.goatcounter.com/count';
+  tracker.async = true;
+  tracker.src = 'https://gc.zgo.at/count.js';
+  document.head.appendChild(tracker);
+})();
+</script>
 
 
-<style type="text/css">body {--serif: "Iowan Old Style BT",Georgia,serif;--sans: "GT America",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:#282828;--ink:#505d68;}a { color:var(--ink); text-underline-offset:.16em }#quarto-header .navbar { background:white; padding:0; min-height:54px; border:0 }#quarto-header .nav-link.active, #quarto-header .nav-link[aria-current] { text-decoration:underline; text-underline-offset:6px }.navbar-container { max-width:none; margin:auto }#quarto-header .navbar-brand { font: 18px var(--sans); color:#605e5a }#quarto-header .nav-link, #quarto-header .running-title { color:#3c3836; font:15px var(--sans) }main.content { font:17px/1.6 var(--serif); min-width:0; overflow-wrap:anywhere }.reading main { padding-bottom:calc(100dvh - 215px) }.reading main > section:not(.page-full),.reading main > section.page-full > :not(.column-margin,.page-full) {max-width:660px;margin-inline:auto;width:100%;min-width:0;}#title-block-header { margin:1.3rem auto 2.8rem; max-width:660px }main h1.title { font:600 30px/1.4 var(--serif); text-wrap:balance; color:inherit; margin:0 0 .55rem }.reading .description { font:italic 18px/1.55 var(--serif); color:#57534f }.reading .description p, .reading .quarto-title-meta:empty { margin:0 }main.content section > :is(h1,h2,h3) { font:600 23.2px/1.4 var(--serif); color:inherit; margin:2em 0 .7em; border:0; padding:0 }main.content section > :is(h1,h2) { font:italic 21.6px/1.4 var(--serif) }.reading main section > h3 { font-size:18px }.reading main > section:first-of-type > h1 { margin-top:0 }.reading main ul { list-style:square; padding-left:1.45em }.reading main li { margin-bottom:.32em }main.content a[href] { text-decoration-color:#b7b3ad; text-decoration-thickness:1px }main.content a[href]:is(:hover,:focus-visible), #quarto-header a:is(:hover,:focus-visible) {color:#282828; text-decoration:underline; text-decoration-color:currentColor;}#quarto-header .nav-link.active { color:#282828; font-weight:600; text-decoration-thickness:2px }#quarto-header .nav-link:hover { text-underline-offset:6px }.reading blockquote { border-left:2px solid #d4d1cc; font:italic 1em/1.6 var(--serif); color:#504945 }.reading :is(.math.display,mjx-container[display],.table-responsive) { max-width:100%; overflow-x:auto; overflow-y:hidden }.reading img { max-width:100%; height:auto }:focus-visible { outline:3px solid #397ab6!important; outline-offset:2px }.reading #quarto-sidebar { padding:0; overscroll-behavior:contain; scrollbar-width:thin }@media(min-width:992px) {.reading #quarto-sidebar {top:96px!important;margin-top:calc(var(--outline-offset, 130px) + 18px);max-height:calc(100dvh - 116px)!important;height:fit-content!important;min-height:0!important;align-self:start;}.reading #TOC { max-width:231px; margin-left:auto; margin-right:0 }}#TOC { position:relative; padding:0; margin-top:0 }#TOC #toc-title { display:none }#TOC ul { padding:0; margin:0; list-style:none }#TOC li { position:relative; margin:0 }#TOC li a.nav-link {display:block; padding:5.5px 0 5.5px 20px; margin:0; border:0;color:#686868; font:500 13px/1.4 var(--sans);}#TOC li a.nav-link.active, #TOC li a.nav-link:hover { color:#282828!important }#TOC::before {content:""; position:absolute; left:7px; top:0; width:4px; height:4px;background:#282828; border-radius:50%; transform:translateY(var(--marker,12px));transition:transform .22s ease-out;}@media(prefers-reduced-motion:reduce) { #TOC::before { transition:none } }#TOC li ul { margin-left:14px }#TOC li ul[data-open=true] { display:block!important }#TOC li ul[data-open=false] { display:none!important }#TOC li:has(> button) > a.nav-link { padding-right:32px }#TOC button, .contents-toggle { background:white; border:0; color:#504945 }#TOC button { position:absolute; right:0; top:3px; width:30px; height:30px; background:transparent }#TOC button::after, .contents-toggle::after { content:""; display:inline-block; width:8px; height:8px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(-45deg) }#TOC button[aria-expanded=true]::after,.contents-toggle::after { transform:rotate(45deg) }.contents-toggle { display:none }@media(max-width:991.98px) {.reading main { font-size:17px; width:min(100%,660px); margin-inline:auto; padding-top:58px }.reading #title-block-header { margin:1.75rem 0 }.reading #quarto-sidebar-glass,.reading #quarto-secondary-nav { display:none!important }.contents-toggle { display:flex; align-items:center; gap:12px; position:fixed; z-index:1029; top:var(--bar); left:0; width:100%; height:44px; padding:0 20px; border-bottom:1px solid #dce2e7; font:600 13px system-ui }.contents-toggle span { flex:1; text-align:left; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-weight:400 }.reading #quarto-sidebar { display:none!important; position:fixed!important; top:calc(var(--bar) + 44px)!important; left:0; width:100%!important; max-width:none; height:auto!important; max-height:65dvh; background:white; z-index:1028; padding:12px 20px; box-shadow:0 12px 18px #152d441a; transform:none!important; visibility:visible!important }.reading #quarto-sidebar.open { display:block!important }#TOC li a.nav-link { font-size:15px; padding-block:10px }}@media(prefers-reduced-motion:reduce) {html { scroll-behavior:auto!important }.reading * { transition:none!important }}@media(max-width:991.98px) {.reading #quarto-sidebar #TOC { display:block!important }.reading #quarto-sidebar.open { max-height:65dvh!important; overflow-y:auto!important }}@media(prefers-reduced-motion:no-preference) { html:has(.reading) { scroll-behavior:smooth } }.reading section:target::before { display:none!important }.reading main section[id] { scroll-margin-top:calc(var(--bar,62px) + 18px) }@media(max-width:991.98px) {.reading main section[id] { scroll-margin-top:calc(var(--bar,62px) + 60px) }.reading #quarto-sidebar.open { min-height:0!important }}body:not(.reading) main { width:100%; max-width:660px; margin-inline:auto }.quarto-listing { max-width:660px; margin-inline:auto }.quarto-listing div.quarto-post { display:flex; flex-direction:column; gap:.4rem; padding:0 0 2rem; border:0 }.quarto-listing div.quarto-post > div { width:100%; padding:0; margin:0; flex:auto }.quarto-listing div.quarto-post .metadata { order:-1; font:15px/1.4 var(--sans); color:#676767 }.quarto-listing div.quarto-post h3.listing-title { font:500 17px/1.5 var(--serif); margin:0; text-wrap:balance }.quarto-listing div.quarto-post .listing-subtitle, #title-block-header .subtitle {font:15px/1.5 var(--sans); color:#676767; margin-top:.4rem;}body:not(.reading) #title-block-header { margin-bottom:1rem }.reading .quarto-title-meta, .reading .quarto-title-meta-contents, .reading .quarto-title-authors { font:15px/1.5 var(--sans); color:#676767 }main .quarto-listing div.quarto-post a { color:inherit!important; font:inherit }.quarto-listing div.quarto-post:hover .listing-title a { text-decoration:underline; text-decoration-thickness:1px }.reading #title-block-header .quarto-title-meta-heading {font:500 12px/1.5 var(--sans)!important; letter-spacing:.04em; color:#626262; text-transform:uppercase; opacity:1;}.reading main p:has(math[display="block"]) {overflow-x:auto;padding-block:.35em;}.reading main math[display="block"] { min-width:max-content }.reading main math:not([display="block"]) { overflow:visible }@media(max-width:480px) { #quarto-header .navbar-brand { font-size:15px } }.running-title {display:none; min-width:0; text-align:center; white-space:nowrap;overflow:hidden; text-overflow:ellipsis;text-decoration:none; color:inherit;}@media(min-width:992px) {.reading #quarto-header .navbar-container {display:grid; grid-template-columns:minmax(max-content,1fr) minmax(0,auto) minmax(max-content,1fr);gap:16px;}.reading #quarto-header .navbar-brand-container { margin:0!important; max-width:none!important; width:max-content; justify-self:start; grid-area:1/1 }.reading .quarto-navbar-tools:not(:has(*)) { display:none }.reading #navbarCollapse { grid-area:1/3; justify-self:end }.running-title.shown { display:block; grid-area:1/2; max-width:660px }}.reading #title-block-header { scroll-margin-top:75px }.reading .quarto-title-meta, .reading .quarto-title-meta-author {grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:1rem;}.reading .quarto-title-meta-author .author { margin-bottom:.15rem }.reading .pdf-status { color:#676767; font-style:italic }.reading main :is(figcaption,caption,.exhibit-note) {font:15px/1.45 var(--serif); color:#555d64; text-align:left;}.reading main :is(figure,.quarto-float,.quarto-figure,.table):has(+ .exhibit-note),.reading main :is(.quarto-float,.quarto-figure):has(+ .exhibit-note) :is(figure,figcaption,table),.reading main figure:has(+ .exhibit-note) figcaption { margin-bottom:0!important; padding-bottom:0 }.exhibit-note { margin:.3rem 0 1.6rem }.exhibit-note p { margin:0 }#glossary table { width:100%; table-layout:fixed }#glossary :is(th,td):first-child { width:32%; overflow-wrap:normal; word-break:normal }@media(max-width:600px) {#glossary table { font-size:15px }#glossary :is(th,td):first-child { width:40%; overflow-wrap:anywhere }}#citation details { margin-bottom:1.5rem; font:15px/1.5 var(--sans) }#citation summary { cursor:pointer; color:var(--ink) }#citation pre { white-space:pre-wrap; overflow-wrap:anywhere }.cv #research-papers p > strong:first-child,.cv #research-papers p > strong:first-child a {font:600 17px/1.6 var(--serif);color:#282828;}.reading .table-scroll { max-width:100%; overflow-x:auto; scrollbar-width:thin; overscroll-behavior-x:contain }.reading .table-scroll table { overflow-wrap:normal; word-break:normal; margin-bottom:0 }.reading .table-scroll th { white-space:normal }.reading .table-scroll th:first-child, .reading .table-scroll td:first-child { min-width:7em }#tbl-architectures table { min-width:35rem }.reading main .quarto-float[id] { scroll-margin-top:calc(var(--bar,54px) + 16px) }@media(max-width:991.98px) {.reading main .quarto-float[id] { scroll-margin-top:calc(var(--bar,54px) + 60px) }}</style>
+
+<style type="text/css">body {--serif: "Iowan Old Style BT",Georgia,serif;--sans: "GT America",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:#282828;--ink:#505d68;}a { color:var(--ink); text-underline-offset:.16em }#quarto-header .navbar { background:white; padding:0; min-height:54px; border:0 }#quarto-header .nav-link.active, #quarto-header .nav-link[aria-current] { text-decoration:underline; text-underline-offset:6px }.navbar-container { max-width:none; margin:auto }#quarto-header .navbar-brand { font: 18px var(--sans); color:#605e5a }#quarto-header .nav-link, #quarto-header .running-title { color:#3c3836; font:15px var(--sans) }main.content { font:17px/1.6 var(--serif); min-width:0; overflow-wrap:anywhere }.reading main { padding-bottom:calc(100dvh - 215px) }.cv main > p,
+.reading main > section:not(.page-full),.reading main > section.page-full > :not(.column-margin,.page-full) {max-width:660px;margin-inline:auto;width:100%;min-width:0;}#title-block-header { margin:1.3rem auto 2.8rem; max-width:660px }main h1.title { font:600 30px/1.4 var(--serif); text-wrap:balance; color:inherit; margin:0 0 .55rem }.reading .description { font:italic 18px/1.55 var(--serif); color:#57534f }.reading .description p, .reading .quarto-title-meta:empty { margin:0 }main.content section > :is(h1,h2,h3) { font:600 23.2px/1.4 var(--serif); color:inherit; margin:2em 0 .7em; border:0; padding:0 }main.content section > :is(h1,h2) { font:italic 21.6px/1.4 var(--serif) }.reading main section > h3 { font-size:18px }.reading:not(.cv) main > section:first-of-type > h1 { margin-top:0 }.reading main ul { list-style:square; padding-left:1.45em }.reading main li { margin-bottom:.32em }main.content a[href] { text-decoration-color:#b7b3ad; text-decoration-thickness:1px }main.content a[href]:is(:hover,:focus-visible), #quarto-header a:is(:hover,:focus-visible) {color:#282828; text-decoration:underline; text-decoration-color:currentColor;}#quarto-header .nav-link.active { color:#282828; font-weight:600; text-decoration-thickness:2px }#quarto-header .nav-link:hover { text-underline-offset:6px }.reading blockquote { border-left:2px solid #d4d1cc; font:italic 1em/1.6 var(--serif); color:#504945 }.reading :is(.math.display,mjx-container[display],.table-responsive) { max-width:100%; overflow-x:auto; overflow-y:hidden }.reading img { max-width:100%; height:auto }:focus-visible { outline:3px solid #397ab6!important; outline-offset:2px }.reading #quarto-sidebar { padding:0; overscroll-behavior:contain; scrollbar-width:thin }@media(min-width:992px) {.reading #quarto-sidebar {top:96px!important;margin-top:calc(var(--outline-offset, 130px) + 18px);max-height:calc(100dvh - 116px)!important;height:fit-content!important;min-height:0!important;align-self:start;}.reading #TOC { max-width:231px; margin-left:auto; margin-right:0 }}#TOC { position:relative; padding:0; margin-top:0 }#TOC #toc-title { display:none }#TOC ul { padding:0; margin:0; list-style:none }#TOC li { position:relative; margin:0 }#TOC li a.nav-link {display:block; padding:5.5px 0 5.5px 20px; margin:0; border:0;color:#686868; font:500 13px/1.4 var(--sans);}#TOC li a.nav-link.active, #TOC li a.nav-link:hover { color:#282828!important }#TOC::before {content:""; position:absolute; left:7px; top:0; width:4px; height:4px;background:#282828; border-radius:50%; transform:translateY(var(--marker,12px));transition:transform .22s ease-out;}@media(prefers-reduced-motion:reduce) { #TOC::before { transition:none } }#TOC li ul { margin-left:14px }#TOC li ul[data-open=true] { display:block!important }#TOC li ul[data-open=false] { display:none!important }#TOC li:has(> button) > a.nav-link { padding-right:32px }#TOC button, .contents-toggle { background:white; border:0; color:#504945 }#TOC button { position:absolute; right:0; top:3px; width:30px; height:30px; background:transparent }#TOC button::after, .contents-toggle::after { content:""; display:inline-block; width:8px; height:8px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(-45deg) }#TOC button[aria-expanded=true]::after,.contents-toggle::after { transform:rotate(45deg) }.contents-toggle { display:none }@media(max-width:991.98px) {.reading main { font-size:17px; width:min(100%,660px); margin-inline:auto; padding-top:58px }.reading #title-block-header { margin:1.75rem 0 }.reading #quarto-sidebar-glass,.reading #quarto-secondary-nav { display:none!important }.contents-toggle { display:flex; align-items:center; gap:12px; position:fixed; z-index:1029; top:var(--bar); left:0; width:100%; height:44px; padding:0 20px; border-bottom:1px solid #dce2e7; font:600 13px system-ui }.contents-toggle span { flex:1; text-align:left; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-weight:400 }.reading #quarto-sidebar { display:none!important; position:fixed!important; top:calc(var(--bar) + 44px)!important; left:0; width:100%!important; max-width:none; height:auto!important; max-height:65dvh; background:white; z-index:1028; padding:12px 20px; box-shadow:0 12px 18px #152d441a; transform:none!important; visibility:visible!important }.reading #quarto-sidebar.open { display:block!important }#TOC li a.nav-link { font-size:15px; padding-block:10px }}@media(prefers-reduced-motion:reduce) {html { scroll-behavior:auto!important }.reading * { transition:none!important }}@media(max-width:991.98px) {.reading #quarto-sidebar #TOC { display:block!important }.reading #quarto-sidebar.open { max-height:65dvh!important; overflow-y:auto!important }}@media(prefers-reduced-motion:no-preference) { html:has(.reading) { scroll-behavior:smooth } }.reading section:target::before { display:none!important }.reading main section[id] { scroll-margin-top:calc(var(--bar,62px) + 18px) }@media(max-width:991.98px) {.reading main section[id] { scroll-margin-top:calc(var(--bar,62px) + 60px) }.reading #quarto-sidebar.open { min-height:0!important }}body:not(.reading) main { width:100%; max-width:660px; margin-inline:auto }.quarto-listing { max-width:660px; margin-inline:auto }.quarto-listing div.quarto-post { display:flex; flex-direction:column; gap:.4rem; padding:0 0 2rem; border:0 }.quarto-listing div.quarto-post > div { width:100%; padding:0; margin:0; flex:auto }.quarto-listing div.quarto-post .metadata { order:-1; font:15px/1.4 var(--sans); color:#676767 }.quarto-listing div.quarto-post h3.listing-title { font:500 17px/1.5 var(--serif); margin:0; text-wrap:balance }.quarto-listing div.quarto-post .listing-subtitle, #title-block-header .subtitle {font:15px/1.5 var(--sans); color:#676767; margin-top:.4rem;}body:is(.cv,:not(.reading)) #title-block-header { margin-bottom:1rem }.reading .quarto-title-meta, .reading .quarto-title-meta-contents, .reading .quarto-title-authors { font:15px/1.5 var(--sans); color:#676767 }main .quarto-listing div.quarto-post a { color:inherit!important; font:inherit }.quarto-listing div.quarto-post:hover .listing-title a { text-decoration:underline; text-decoration-thickness:1px }.reading #title-block-header .quarto-title-meta-heading {font:500 12px/1.5 var(--sans)!important; letter-spacing:.04em; color:#626262; text-transform:uppercase; opacity:1;}.reading main p:has(math[display="block"]) {overflow-x:auto;padding-block:.35em;}.reading main math[display="block"] { min-width:max-content }.reading main math:not([display="block"]) { overflow:visible }@media(max-width:480px) { #quarto-header .navbar-brand { font-size:15px } }.running-title {display:none; min-width:0; text-align:center; white-space:nowrap;overflow:hidden; text-overflow:ellipsis;text-decoration:none; color:inherit;}@media(min-width:992px) {.reading #quarto-header .navbar-container {display:grid; grid-template-columns:minmax(max-content,1fr) minmax(0,auto) minmax(max-content,1fr);gap:16px;}.reading #quarto-header .navbar-brand-container { margin:0!important; max-width:none!important; width:max-content; justify-self:start; grid-area:1/1 }.reading .quarto-navbar-tools:not(:has(*)) { display:none }.reading #navbarCollapse { grid-area:1/3; justify-self:end }.running-title.shown { display:block; grid-area:1/2; max-width:660px }}.reading #title-block-header { scroll-margin-top:75px }.reading .quarto-title-meta, .reading .quarto-title-meta-author {grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:1rem;}.reading .quarto-title-meta-author .author { margin-bottom:.15rem }.reading .pdf-status { color:#676767; font-style:italic }.reading main :is(figcaption,caption,.exhibit-note) {font:15px/1.45 var(--serif); color:#555d64; text-align:left;}.reading main :is(figure,.quarto-float,.quarto-figure,.table):has(+ .exhibit-note),.reading main :is(.quarto-float,.quarto-figure):has(+ .exhibit-note) :is(figure,figcaption,table),.reading main figure:has(+ .exhibit-note) figcaption { margin-bottom:0!important; padding-bottom:0 }.exhibit-note { margin:.3rem 0 1.6rem }.exhibit-note p { margin:0 }#glossary table { width:100%; table-layout:fixed }#glossary :is(th,td):first-child { width:32%; overflow-wrap:normal; word-break:normal }@media(max-width:600px) {#glossary table { font-size:15px }#glossary :is(th,td):first-child { width:40%; overflow-wrap:anywhere }}#citation details { margin-bottom:1.5rem; font:15px/1.5 var(--sans) }#citation summary { cursor:pointer; color:var(--ink) }#citation pre { white-space:pre-wrap; overflow-wrap:anywhere }.cv main > p { font:15px/1.55 var(--sans); color:#555d64 }.cv main section p { margin-bottom:.85em }.cv main p:has(> .cv-label) { margin:1.55rem 0 .55rem }.cv .cv-label {display:block; font:600 15px/1.45 var(--sans); color:#303940;scroll-margin-top:calc(var(--bar,54px) + 60px);}.cv .cv-year { font:500 14px/1.5 var(--sans); color:#56616a; font-variant-numeric:tabular-nums }.cv #research-papers p:has(> strong:first-child) {font:15px/1.55 var(--sans); color:#525c63; margin-bottom:1.2rem;}.cv #research-papers p > strong:first-child,.cv #research-papers p > strong:first-child a {font:400 17px/1.6 var(--serif); color:#282828;}.cv #research-papers p > em { font-style:normal; color:#62686c }.cv #research-papers p > strong:first-child a:hover { text-decoration-color:currentColor }.reading .table-scroll { max-width:100%; overflow-x:auto; scrollbar-width:thin; overscroll-behavior-x:contain }.reading .table-scroll table { overflow-wrap:normal; word-break:normal; margin-bottom:0 }.reading .table-scroll th { white-space:normal }.reading .table-scroll th:first-child, .reading .table-scroll td:first-child { min-width:7em }#tbl-architectures table { min-width:35rem }.reading main .quarto-float[id] { scroll-margin-top:calc(var(--bar,54px) + 16px) }@media(max-width:991.98px) {.reading main .quarto-float[id] { scroll-margin-top:calc(var(--bar,54px) + 60px) }}</style>
 </head>
 
-<body class="nav-fixed cv fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+<body class="floating nav-fixed cv reading slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -2551,15 +2564,33 @@ vertical-align: -.125em;
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="1">
+    <h2 id="toc-title">Contents</h2>
+   
+  <ul>
+  <li><a href="#appointments-and-affiliations" id="toc-appointments-and-affiliations" class="nav-link active" data-scroll-target="#appointments-and-affiliations">Appointments and Affiliations</a></li>
+  <li><a href="#education" id="toc-education" class="nav-link" data-scroll-target="#education">Education</a></li>
+  <li><a href="#awards-honors-and-grants" id="toc-awards-honors-and-grants" class="nav-link" data-scroll-target="#awards-honors-and-grants">Awards, Honors and Grants</a></li>
+  <li><a href="#research-papers" id="toc-research-papers" class="nav-link" data-scroll-target="#research-papers">Research Papers</a></li>
+  <li><a href="#seminar-and-conference-presentations" id="toc-seminar-and-conference-presentations" class="nav-link" data-scroll-target="#seminar-and-conference-presentations">Seminar and Conference Presentations</a></li>
+  <li><a href="#public-lectures-and-talks" id="toc-public-lectures-and-talks" class="nav-link" data-scroll-target="#public-lectures-and-talks">Public Lectures and Talks</a></li>
+  <li><a href="#discussions" id="toc-discussions" class="nav-link" data-scroll-target="#discussions">Discussions</a></li>
+  <li><a href="#professional-activities" id="toc-professional-activities" class="nav-link" data-scroll-target="#professional-activities">Professional Activities</a></li>
+  <li><a href="#teaching" id="toc-teaching" class="nav-link" data-scroll-target="#teaching">Teaching</a></li>
+  </ul>
+</nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Zhengyang Jiang</h1>
-<p class="subtitle lead">Curriculum Vitae</p>
+<h1 class="title">Curriculum Vitae</h1>
 </div>
 
 
@@ -2580,57 +2611,56 @@ vertical-align: -.125em;
 <p>Associate Professor of Finance<br>
 Kellogg School of Management, Northwestern University<br>
 2211 Campus Drive, Evanston, IL 60208, USA<br>
-<a href="mailto:zhengyang.jiang@kellogg.northwestern.edu">zhengyang.jiang@kellogg.northwestern.edu</a> · <a href="https://sites.google.com/view/profjiang">Website</a></p>
+<a href="mailto:zhengyang.jiang@kellogg.northwestern.edu">Email</a> · <a href="https://sites.google.com/view/profjiang">Website</a></p>
 <section id="appointments-and-affiliations" class="level1">
 <h1>Appointments and Affiliations</h1>
-<p><strong>Kellogg School of Management, Northwestern University</strong></p>
-<p><strong>2022–</strong> Associate Professor of Finance (Untenured)</p>
-<p><strong>2018–2022</strong> Assistant Professor of Finance</p>
-<p><strong>2018–2019</strong> Donald P. Jacobs Scholar</p>
-<p><strong>International Monetary Fund</strong></p>
-<p><strong>2025–</strong> Economic Policy Consultant</p>
-<p><strong>Editorial Positions</strong></p>
-<p><strong>2023–2026</strong> Associate Editor, <strong>Journal of International Economics</strong></p>
-<p><strong>Professional Affiliations</strong></p>
-<p><strong>2022–</strong> Faculty Research Fellow, <strong>National Bureau of Economic Research (NBER)</strong><br>
+<p><span class="cv-label">Kellogg School of Management, Northwestern University</span></p>
+<p><span class="cv-year">2022–</span> Associate Professor of Finance (Untenured)</p>
+<p><span class="cv-year">2018–2022</span> Assistant Professor of Finance</p>
+<p><span class="cv-year">2018–2019</span> Donald P. Jacobs Scholar</p>
+<p><span class="cv-label">International Monetary Fund</span></p>
+<p><span class="cv-year">2025–</span> Economic Policy Consultant</p>
+<p><span class="cv-label">Editorial Positions</span></p>
+<p><span class="cv-year">2023–2026</span> Associate Editor, <strong>Journal of International Economics</strong></p>
+<p><span class="cv-label">Professional Affiliations</span></p>
+<p><span class="cv-year">2022–</span> Faculty Research Fellow, <strong>National Bureau of Economic Research (NBER)</strong><br>
 <em>Affiliated Programs: International Finance and Macroeconomics, Asset Pricing</em></p>
-<p><strong>2020–</strong> Affiliate Member, <strong>Center for Economic Studies/ifo Institute (CESifo)</strong></p>
-<p><strong>2018–</strong> Member, <strong>Macro Finance Society</strong></p>
+<p><span class="cv-year">2020–</span> Affiliate Member, <strong>Center for Economic Studies/ifo Institute (CESifo)</strong></p>
+<p><span class="cv-year">2018–</span> Member, <strong>Macro Finance Society</strong></p>
 </section>
 <section id="education" class="level1">
 <h1>Education</h1>
-<p><strong>Stanford Graduate School of Business</strong></p>
-<p><strong>2013–2018</strong> Ph.D. in Finance. Dissertation: <em>Exchange Rate as a Monetary–Fiscal Phenomenon</em><br>
+<p><span class="cv-label">Stanford Graduate School of Business</span></p>
+<p><span class="cv-year">2013–2018</span> Ph.D. in Finance. Dissertation: <em>Exchange Rate as a Monetary–Fiscal Phenomenon</em><br>
 Advisors: Hanno Lustig, John Cochrane, Darrell Duffie, Svetlana Bryzgalova</p>
-<p><strong>California Institute of Technology</strong></p>
-<p><strong>2010–2013</strong> B.Sc. in Mathematics and in Business, Economics, and Management.</p>
+<p><span class="cv-label">California Institute of Technology</span></p>
+<p><span class="cv-year">2010–2013</span> B.Sc. in Mathematics and in Business, Economics, and Management.</p>
 </section>
 <section id="awards-honors-and-grants" class="level1">
 <h1>Awards, Honors and Grants</h1>
-<p><strong>2026</strong> <strong>BOCHK Research Paper Award</strong>, HKU Business School<br>
+<p><span class="cv-year">2026</span> <strong>BOCHK Research Paper Award</strong>, HKU Business School<br>
 For <em>Exorbitant Privilege Gained and Lost: Fiscal Implications</em> with Chen, Lustig, Van Nieuwerburgh, Xiaolan</p>
-<p><strong>2024</strong> <strong>Yuki Arai Faculty Research Prize</strong>, NYU Stern<br>
+<p><span class="cv-year">2024</span> <strong>Yuki Arai Faculty Research Prize</strong>, NYU Stern<br>
 For <em>Understanding the Strength of the Dollar</em> with Richmond and Zhang</p>
-<p><strong>2024</strong> <strong>Engelbert Dockner Fellow</strong>, Institute for Capital Market Research, WU Wien</p>
-<p><strong>2023</strong> <strong>Best Paper Award</strong>, Vienna Symposium on Foreign Exchange Markets<br>
+<p><span class="cv-year">2024</span> <strong>Engelbert Dockner Fellow</strong>, Institute for Capital Market Research, WU Wien</p>
+<p><span class="cv-year">2023</span> <strong>Best Paper Award</strong>, Vienna Symposium on Foreign Exchange Markets<br>
 For <em>Understanding the Strength of the Dollar</em> with Richmond and Zhang</p>
-<p><strong>2023</strong> <strong>Behavioral Finance Best Paper Award</strong>, China Financial Research Conference<br>
+<p><span class="cv-year">2023</span> <strong>Behavioral Finance Best Paper Award</strong>, China Financial Research Conference<br>
 For <em>Investor Memory and Biased Beliefs: Evidence from the Field</em> with Liu, Peng, Yan</p>
-<p><strong>2022</strong> <strong>Nasdaq Award for the Best Paper on Asset Pricing</strong>, Western Finance Association<br>
+<p><span class="cv-year">2022</span> <strong>Nasdaq Award for the Best Paper on Asset Pricing</strong>, Western Finance Association<br>
 For <em>A Portfolio Approach to Global Imbalances</em> with Richmond and Zhang</p>
-<p><strong>2021</strong> <strong>National Science Foundation Award</strong> No. 2049260, Collaborator<br>
+<p><span class="cv-year">2021</span> <strong>National Science Foundation Award</strong> No. 2049260, Collaborator<br>
 For <em>Valuation of Public Debt in the U.S. and across Countries</em> with Lustig, Van Nieuwerburgh, Xiaolan</p>
-<p><strong>2020</strong> <strong>Best Paper Award</strong>, Vienna Symposium on Foreign Exchange Markets<br>
+<p><span class="cv-year">2020</span> <strong>Best Paper Award</strong>, Vienna Symposium on Foreign Exchange Markets<br>
 For <em>A Portfolio Approach to Global Imbalances</em> with Richmond and Zhang</p>
-<p><strong>2018</strong> <strong>Cubist Systematic Strategies Ph.D. Candidate Award</strong>, Western Finance Association</p>
-<p><strong>2013</strong> <strong>Jaedicke Merit Award for Outstanding Academic Performance</strong>, Stanford GSB</p>
-<p><strong>2013</strong> <strong>H. J. Ryser Scholarship for Excellence in Scholarship in Mathematics</strong>, Caltech</p>
-<p><strong>2009</strong> <strong>Gold Medal</strong> in <strong>National Final of Olympiad in Informatics</strong>, China Computer Federation</p>
+<p><span class="cv-year">2018</span> <strong>Cubist Systematic Strategies Ph.D. Candidate Award</strong>, Western Finance Association</p>
+<p><span class="cv-year">2013</span> <strong>Jaedicke Merit Award for Outstanding Academic Performance</strong>, Stanford GSB</p>
+<p><span class="cv-year">2013</span> <strong>H. J. Ryser Scholarship for Excellence in Scholarship in Mathematics</strong>, Caltech</p>
+<p><span class="cv-year">2009</span> <strong>Gold Medal</strong> in <strong>National Final of Olympiad in Informatics</strong>, China Computer Federation</p>
 </section>
 <section id="research-papers" class="level1">
 <h1>Research Papers</h1>
-<section id="published-and-forthcoming-papers" class="level2">
-<h2 class="anchored" data-anchor-id="published-and-forthcoming-papers">Published and Forthcoming Papers</h2>
+<p><span id="published-and-forthcoming-papers" class="cv-label">Published and Forthcoming Papers</span></p>
 <p><strong>1. <a href="https://www.sciencedirect.com/science/article/pii/S0304393221001124">US Fiscal Cycle and the Dollar</a></strong><br>
 <em>Journal of Monetary Economics 124 (2021): 91-106</em></p>
 <p><strong>2. <a href="https://onlinelibrary.wiley.com/doi/abs/10.1111/jofi.13003">Foreign Safe Asset Demand and the Dollar Exchange Rate</a></strong><br>
@@ -2683,9 +2713,7 @@ with Hanno Lustig, Stijn Van Nieuwerburgh, and Mindy Z. Xiaolan<br>
 <p><strong>18. <a href="http://ssrn.com/abstract=5029234">Convenience Lost</a></strong><br>
 with Robert Richmond and Tony Zhang<br>
 <em>Journal of Financial Economics (Accepted)</em></p>
-</section>
-<section id="working-papers" class="level2">
-<h2 class="anchored" data-anchor-id="working-papers">Working Papers</h2>
+<p><span id="working-papers" class="cv-label">Working Papers</span></p>
 <p><strong>19. <a href="https://ssrn.com/abstract=3852298">Convenience Yields and Exchange Rate Puzzles</a></strong><br>
 with Arvind Krishnamurthy, Hanno Lustig, and Jialu Sun<br>
 <em>Revise and Resubmit at Econometrica</em></p>
@@ -2714,17 +2742,13 @@ with Arvind Krishnamurthy, Hanno Lustig and Robert Richmond<br>
 with Hanno Lustig, Stijn Van Nieuwerburgh, and Mindy Z. Xiaolan</p>
 <p><strong>30. <a href="https://ssrn.com/abstract=4558016">Quantitative Tightening with Slow-Moving Capital</a></strong><br>
 with Jialu Sun</p>
-</section>
-<section id="work-in-progress" class="level2">
-<h2 class="anchored" data-anchor-id="work-in-progress">Work in Progress</h2>
+<p><span id="work-in-progress" class="cv-label">Work in Progress</span></p>
 <p><strong>1. Dollar Dominance: Why It Persists, What Is at Stake, and Whether It Is Eroding</strong><br>
 with Arvind Krishnamurthy<br>
 <em>In Preparation for the Journal of Economic Perspectives</em></p>
 <p><strong>2. <a href="https://ssrn.com/abstract=4854497">International Policy Coordination in a Multisectoral Model of Trade and Health Policy</a></strong><br>
 with Viral Acharya, Robert Richmond and Ernst-Ludwig von Thadden</p>
-</section>
-<section id="conference-proceedings-and-invited-contributions" class="level2">
-<h2 class="anchored" data-anchor-id="conference-proceedings-and-invited-contributions">Conference Proceedings and Invited Contributions</h2>
+<p><span id="conference-proceedings-and-invited-contributions" class="cv-label">Conference Proceedings and Invited Contributions</span></p>
 <p><strong>1. <a href="https://www.aeaweb.org/articles?id=10.1257/pandp.20181064">Foreign Safe Asset Demand for U.S. Treasurys and the Dollar</a></strong><br>
 with Arvind Krishnamurthy and Hanno Lustig<br>
 <em>AEA Papers and Proceedings (2018), American Economic Association</em></p>
@@ -2751,37 +2775,36 @@ with Hanno Lustig, Stijn Van Nieuwerburgh, and Mindy Z. Xiaolan<br>
 with Arvind Krishnamurthy, Hanno Lustig and Robert Richmond<br>
 <em>VoxEU (2026), Center for Economic and Policy Research</em></p>
 </section>
-</section>
 <section id="seminar-and-conference-presentations" class="level1">
 <h1>Seminar and Conference Presentations</h1>
-<p><strong>2026</strong> Penn State Smeal, NBER Long-Term Fiscal Policy Meeting, Midwest Finance Association, International Monetary Fund, Georgetown Econ, Hopkins-Georgetown Geoeconomics Conference, Baruch College, Columbia Business School, Laval University, Macro Finance Society, European Commission Conference on the International Monetary System and the Role of the Euro, BI-Swedish House of Finance Conference, Growth and Institutions Workshop, NBER Summer Institute International Finance and Macroeconomics, Stanford Institute for Theoretical Economics, Johns Hopkins, IMF Annual Research Conference.<br>
+<p><span class="cv-year">2026</span> Penn State Smeal, NBER Long-Term Fiscal Policy Meeting, Midwest Finance Association, International Monetary Fund, Georgetown Econ, Hopkins-Georgetown Geoeconomics Conference, Baruch College, Columbia Business School, Laval University, Macro Finance Society, European Commission Conference on the International Monetary System and the Role of the Euro, BI-Swedish House of Finance Conference, Growth and Institutions Workshop, NBER Summer Institute International Finance and Macroeconomics, Stanford Institute for Theoretical Economics, Johns Hopkins, IMF Annual Research Conference.<br>
 <em>By Coauthors:</em> San Francisco Fed 2nd Annual Conference on Macro-Finance Research, NBER Spring International Finance and Macroeconomics, SFS Cavalcade.</p>
-<p><strong>2025</strong> St. Louis Fed, University of Washington St. Louis, International Monetary Fund, IMF/ECB Workshop on Fiscal Policy and Sovereign Debt, Booth Treasury Markets Conference, University of Minnesota, Rochester International Macro-Finance Mini-Conference, Insightful Minds in International Macro, Virtual Workshop for International Macro and Sovereign Debt, UCLA Anderson, Conference on Growth and Institutions Workshop, Oxford Saïd-VU SBE Macro-Finance Conference on Money, Liquidity, and Financial Stability, NBER Summer Institute International Asset Pricing, San Francisco Fed, HEC Paris, INSEAD, London Business School, SAIF.<br>
+<p><span class="cv-year">2025</span> St. Louis Fed, University of Washington St. Louis, International Monetary Fund, IMF/ECB Workshop on Fiscal Policy and Sovereign Debt, Booth Treasury Markets Conference, University of Minnesota, Rochester International Macro-Finance Mini-Conference, Insightful Minds in International Macro, Virtual Workshop for International Macro and Sovereign Debt, UCLA Anderson, Conference on Growth and Institutions Workshop, Oxford Saïd-VU SBE Macro-Finance Conference on Money, Liquidity, and Financial Stability, NBER Summer Institute International Asset Pricing, San Francisco Fed, HEC Paris, INSEAD, London Business School, SAIF.<br>
 <em>By Coauthors:</em> IMF-WIFPR Conference on Geopolitical Fragmentation and the Global Architecture of Banking and Payments, Central Bank Research Association, Symposium on Foreign Exchange Markets, European Finance Association.</p>
-<p><strong>2024</strong> Vienna University of Economics and Business, European University Institute, Wharton Annual Valuation Workshop, Western Finance Association, NBER Summer Institute Asset Pricing, CESifo Area Conference on Macro, Money, and International Finance, University of Southern California, Insightful Minds in International Macro, International Monetary Fund, Federal Reserve Board, Tsinghua PBCSF, CKGSB, Bank of Japan.<br>
+<p><span class="cv-year">2024</span> Vienna University of Economics and Business, European University Institute, Wharton Annual Valuation Workshop, Western Finance Association, NBER Summer Institute Asset Pricing, CESifo Area Conference on Macro, Money, and International Finance, University of Southern California, Insightful Minds in International Macro, International Monetary Fund, Federal Reserve Board, Tsinghua PBCSF, CKGSB, Bank of Japan.<br>
 <em>By Coauthors:</em> AFA, Society of Economic Dynamics, European Finance Association, European Meeting of the Econometric Society.</p>
-<p><strong>2023</strong> AEA, AFA, Boston Fed, MIT Sloan, NBER Spring International Finance and Macroeconomics, Duke Fuqua, Tsinghua Econ, Fudan Fanhai, Western Finance Association, Yale Junior Conference, Stanford SITE/Global Capital Allocation Conference, Stanford GSB, Berkeley Haas.<br>
+<p><span class="cv-year">2023</span> AEA, AFA, Boston Fed, MIT Sloan, NBER Spring International Finance and Macroeconomics, Duke Fuqua, Tsinghua Econ, Fudan Fanhai, Western Finance Association, Yale Junior Conference, Stanford SITE/Global Capital Allocation Conference, Stanford GSB, Berkeley Haas.<br>
 <em>By Coauthors:</em> Chicago Booth, Harvard Business School, Adam Smith, SFS Cavalcade North America, Financial Intermediation Research Society, Western Finance Association, Society for Economic Dynamics, China Financial Research Conference, China International Conference in Finance, Vienna Symposium on Foreign Exchange Markets, European Finance Association.</p>
-<p><strong>2022</strong> AEA, Princeton, ASU Sonoran Winter Finance Conference, NBER Spring International Finance and Macroeconomics, Northwestern Kellogg, Western Finance Association, Society for Economic Dynamics, CESifo Area Conference, European Finance Association, Southern Economic Association, National School of Development at Peking University.<br>
+<p><span class="cv-year">2022</span> AEA, Princeton, ASU Sonoran Winter Finance Conference, NBER Spring International Finance and Macroeconomics, Northwestern Kellogg, Western Finance Association, Society for Economic Dynamics, CESifo Area Conference, European Finance Association, Southern Economic Association, National School of Development at Peking University.<br>
 <em>By Coauthors:</em> Peking University, Fed Board, NBER Spring LTAM, Adam Smith, SFS Cavalcade, Western Finance Association, Society for Economic Dynamics, China Fintech Research Conference, Asian Meeting of the Econometric Society, China International Conference in Finance, Brookings, BYU Red Rock Finance Conference, Macro Finance Society, ECB Annual Research Conference, NBER Fall Asset Pricing, NBER Fall Behavioral Finance, UNSW Asset Pricing Workshop, Berkeley, Financial Research Association.</p>
-<p><strong>2021</strong> AEA, Minnesota, Northwestern Kellogg, Network Science in Economics Conference, Wisconsin, Adam Smith Workshops, CEPR 6th International Macroeconomics and Finance Conference, World Symposium on Investment Research, Yale, CEPR European Summer Symposium in International Macroeconomics, INSEAD Finance Symposium, Financial Intermediation Research Society, NBER Summer Institute Asset Pricing, University of Rochester, University of Maryland, Chicago Booth, Swiss National Bank Workshop on Exchange Rates.<br>
+<p><span class="cv-year">2021</span> AEA, Minnesota, Northwestern Kellogg, Network Science in Economics Conference, Wisconsin, Adam Smith Workshops, CEPR 6th International Macroeconomics and Finance Conference, World Symposium on Investment Research, Yale, CEPR European Summer Symposium in International Macroeconomics, INSEAD Finance Symposium, Financial Intermediation Research Society, NBER Summer Institute Asset Pricing, University of Rochester, University of Maryland, Chicago Booth, Swiss National Bank Workshop on Exchange Rates.<br>
 <em>By Coauthors:</em> AFA, Columbia, Berkeley, Virtual Finance Workshop, NBER Spring International Finance and Macroeconomics, Midwest Finance Association, JHU Cary Finance Conference, Annual Conference of The Paul Woolley Centre, New York Fed/NYU Stern Conference on Financial Intermediation, Western Finance Association, Online International Finance &amp; Macro Seminar, Society for Economic Dynamics, CEBRA, NBER Summer Institute International Asset Pricing, European Finance Association, 4th IMF Annual Macro-Financial Research Conference, Junior Finance and Macro Conference, Macro Finance Society, BdF-BoE-BdI International Macroeconomics Workshop, BdF-CEPR conference on Monetary Policy, Fiscal Policy and Public Debt in a Post COVID World.</p>
-<p><strong>2020</strong> Northwestern Kellogg, Virtual Behavioral Finance Workshop, Midwest Finance Association, Vienna Symposium on Foreign Exchange Markets, National University of Singapore, UT Austin, Bank of Canada, European Winter Meetings of the Econometric Society.<br>
+<p><span class="cv-year">2020</span> Northwestern Kellogg, Virtual Behavioral Finance Workshop, Midwest Finance Association, Vienna Symposium on Foreign Exchange Markets, National University of Singapore, UT Austin, Bank of Canada, European Winter Meetings of the Econometric Society.<br>
 <em>By Coauthors:</em> AFA, Columbia Business School, Imperial College, London Business School, Boston University, Federal Reserve Board, Virtual Finance Workshop, Western Finance Association, NBER Summer Institute Asset Pricing/MEFM, University of Geneva, the Triangle Macro-Finance Workshop, the Vienna Symposium on Foreign Exchange Markets, the Online International Finance and Macro Seminar, Wharton, Johns Hopkins, University of Utah, University of Amsterdam, Durham University, the Junior Macro-Finance Workshop.</p>
-<p><strong>2019</strong> Adam Smith Workshops, Chicago Fed, World Symposium on Investment Research, Northwestern Kellogg, SFS Cavalcade North America, Mitsui Finance Symposium, Western Finance Association, Society for Economic Dynamics, CEBRA, Vienna Symposium on Foreign Exchange Markets, European Finance Association, Stanford Institute for Theoretical Economics, Advances in Macro-Finance Tepper-LAEF Conference, Federal Reserve Board, UNC Kenan-Flagler, Chicago Booth Asset Pricing Conference, Tsinghua PBCSF, Shanghai Advanced Institute of Finance.<br>
+<p><span class="cv-year">2019</span> Adam Smith Workshops, Chicago Fed, World Symposium on Investment Research, Northwestern Kellogg, SFS Cavalcade North America, Mitsui Finance Symposium, Western Finance Association, Society for Economic Dynamics, CEBRA, Vienna Symposium on Foreign Exchange Markets, European Finance Association, Stanford Institute for Theoretical Economics, Advances in Macro-Finance Tepper-LAEF Conference, Federal Reserve Board, UNC Kenan-Flagler, Chicago Booth Asset Pricing Conference, Tsinghua PBCSF, Shanghai Advanced Institute of Finance.<br>
 <em>By Coauthors:</em> AFA, AEA, NBER Spring Corporate Finance, Society for Economic Dynamics, Annual Conference in International Finance, NBER Summer Institute International Finance and Macroeconomics, Columbia New Empirical Finance Workshop, Hong Kong University of Science and Technology, CIRANO-Walton Workshop on Networks in Economics and Finance, Federal Reserve Board.</p>
-<p><strong>2018</strong> Northwestern Kellogg, UW Foster, NYU Stern, Imperial College Business School, London School of Economics, New York Fed, USC Marshall, Chicago Booth, Wharton, Western Finance Association, CESifo Area Conference, NBER Summer Institute International Finance and Macroeconomics, Vienna Symposium on Foreign Exchange Markets, Cubist Systematic Strategies, Columbia Business School, HKUST Finance Symposium, CUHK.<br>
+<p><span class="cv-year">2018</span> Northwestern Kellogg, UW Foster, NYU Stern, Imperial College Business School, London School of Economics, New York Fed, USC Marshall, Chicago Booth, Wharton, Western Finance Association, CESifo Area Conference, NBER Summer Institute International Finance and Macroeconomics, Vienna Symposium on Foreign Exchange Markets, Cubist Systematic Strategies, Columbia Business School, HKUST Finance Symposium, CUHK.<br>
 <em>By Coauthors:</em> Carnegie Mellon, Chicago Booth, Columbia Business School, Harvard Business School, New York Fed, NYU, Ohio State, San Francisco Fed, Stanford, UT Austin, UC Boulder, Vienna Symposium on Foreign Exchange Markets, NBER Fall Asset Pricing.</p>
 </section>
 <section id="public-lectures-and-talks" class="level1">
 <h1>Public Lectures and Talks</h1>
-<p><strong>2026</strong> SFS Cavalcade North America, <em>Plenary Panel Session: US Treasury Debt and Fiscal Sustainability</em>.</p>
-<p><strong>2025</strong> Macro Finance Society, <em>``Methods and Advances in Macro Finance’’ Lecture</em>.</p>
-<p><strong>2019</strong> Society for Financial Econometrics Summer School, <em>``The Econometrics and Asset Pricing of Foreign Exchange Market’’</em>.</p>
+<p><span class="cv-year">2026</span> SFS Cavalcade North America, <em>Plenary Panel Session: US Treasury Debt and Fiscal Sustainability</em>.</p>
+<p><span class="cv-year">2025</span> Macro Finance Society, <em>“Methods and Advances in Macro Finance” Lecture</em>.</p>
+<p><span class="cv-year">2019</span> Society for Financial Econometrics Summer School, <em>“The Econometrics and Asset Pricing of Foreign Exchange Market”</em>.</p>
 </section>
 <section id="discussions" class="level1">
 <h1>Discussions</h1>
-<p><strong>2026</strong> Viral Acharya, Michael Fleming, Toomas Laarits, and Or Shachar: <em>Treasury Convenience Tilts</em>.<br>
+<p><span class="cv-year">2026</span> Viral Acharya, Michael Fleming, Toomas Laarits, and Or Shachar: <em>Treasury Convenience Tilts</em>.<br>
 Brookings Conference on Treasury Market.</p>
 <p>Lukas Diebold, Lukas Hack: <em>Loanly Governments</em>.<br>
 NBER International Seminar on Macroeconomics.</p>
@@ -2793,7 +2816,7 @@ SFS Cavalcade North America.</p>
 RFS-GCAP-GSB Conference The Geoeconomics of Financial Markets.</p>
 <p>Yu An, Amy Huber: <em>Demand Propagation Through Traded Risk Factors</em>.<br>
 Midwest Finance Association.</p>
-<p><strong>2025</strong> Wenxin Du, Ritt Keerati, Jesse Schreger: <em>Decline in the U.S. Treasury Premium</em>.<br>
+<p><span class="cv-year">2025</span> Wenxin Du, Ritt Keerati, Jesse Schreger: <em>Decline in the U.S. Treasury Premium</em>.<br>
 IMF 26th Jacques Polak Annual Research Conference.<br>
 Matyas Farkas, Jonathan Hartley, J. R. Scott: <em>The International Public Debt Valuation Puzzle: Testing the Fiscal Theory of the Price Level Across Countries and Time</em>.<br>
 12th Annual MIT Golub Center for Finance and Policy Conference.<br>
@@ -2811,11 +2834,11 @@ Midwest Finance Association.</p>
 Midwest Finance Association.</p>
 <p>Zhongtian Chen, Jiyuan Huang: <em>Memory and Beliefs in Financial Markets: A Machine Learning Approach</em>.<br>
 American Finance Association.</p>
-<p><strong>2024</strong> Nikolai Roussanov, Xiaoliang Wang: <em>Following the Fed: Limits of Arbitrage and the Dollar</em>.<br>
+<p><span class="cv-year">2024</span> Nikolai Roussanov, Xiaoliang Wang: <em>Following the Fed: Limits of Arbitrage and the Dollar</em>.<br>
 Western Finance Association.<br>
 Mirela Sandulescu, Paul Schneider: <em>International Arbitrage Premia</em>.<br>
 Western Finance Association.</p>
-<p><strong>2023</strong> Alexandra Tabova, Francis E. Warnock: <em>Preferred Habitats and Timing in the World’s Safe Asset</em>.<br>
+<p><span class="cv-year">2023</span> Alexandra Tabova, Francis E. Warnock: <em>Preferred Habitats and Timing in the World’s Safe Asset</em>.<br>
 NBER Asset Pricing Meeting.<br>
 Rohan Kekre, Mortiz Lennel: <em>The High Frequency Effects of Dollar Swap Lines</em>.<br>
 NBER International Finance and Macroeconomics Meeting.<br>
@@ -2829,7 +2852,7 @@ Riccardo Colacito, Mariano Croce, Yang Liu, Ivan Shaliastovich: <em>Volatility (
 Western Finance Association.<br>
 Xiang Fang, Bryan Hardy, Karen Lewis: <em>Who Holds Sovereign Debt and Why It Matters</em>.<br>
 Western Finance Association.</p>
-<p><strong>2022</strong> Adrien d’Avernas, Quentin Vandeweyer: <em>Treasury Bill Shortages and the Pricing of Short-Term Assets</em>.<br>
+<p><span class="cv-year">2022</span> Adrien d’Avernas, Quentin Vandeweyer: <em>Treasury Bill Shortages and the Pricing of Short-Term Assets</em>.<br>
 European Finance Association.<br>
 Magnus Dahlquist, Anna Pavlova, Christian Heyerdahl-Larsen, Julien Pénasse: <em>International Capital Markets and Wealth Transfers</em>.<br>
 Vienna Symposium on Foreign Exchange Markets.<br>
@@ -2839,7 +2862,7 @@ Ric Colacito, Yan Qian, Andreas Stathopoulos: <em>Global Sales, International Cu
 Western Finance Association.<br>
 Giancarlo Corsetti, Simon Lloyd, Emile Marin, Daniel Ostry: <em>The U.S. as a Safe Haven: Evidence from Convenience Yields, Exchange Rates and Country Risk in the Short and Long Run</em>.<br>
 Annual BIS-BoE-ECB-IMF Research Conference.</p>
-<p><strong>2021</strong> Pasquale Della Corte, Hsuan Fu: <em>Presidential Cycles and Exchange Rates</em>.<br>
+<p><span class="cv-year">2021</span> Pasquale Della Corte, Hsuan Fu: <em>Presidential Cycles and Exchange Rates</em>.<br>
 CBOE Conference on Derivatives and Volatility.<br>
 Yang Liu, Amir Yaron, Lukas Schmid: <em>The Risks of Safe Assets</em>.<br>
 BYU Red Rock Finance Conference.<br>
@@ -2847,54 +2870,388 @@ Xiang Fang, Yang Liu, Nikolai Roussanov: <em>Getting to the Core: Inflation Risk
 Vienna Symposium on Foreign Exchange Markets.<br>
 Mikhail Chernov, Magnus Dahlquist, and Lars A. Lochstoer: <em>Pricing Currency Risks</em>.<br>
 University of Connecticut Finance Conference.</p>
-<p><strong>2020</strong> Yang Liu, Ivan Shaliastovich: <em>Government Policy Approval and Exchange Rates</em>.<br>
+<p><span class="cv-year">2020</span> Yang Liu, Ivan Shaliastovich: <em>Government Policy Approval and Exchange Rates</em>.<br>
 European Finance Association.<br>
 Marcus Hagedorn: <em>An Equilibrium Theory of Nominal Exchange Rates</em>. CESifo Area Conference on Macro, Money, and International Finance.<br>
 Bryan Gutierrez, Victoria Ivashina, Juliana Salomao: <em>Why is Dollar Debt Cheaper? Evidence from Peru</em>. BI-SHoF 6th Annual Conference in Asset Pricing and Financial Econometrics.<br>
 Valentina Bruno, Hyun Song Shin: <em>Dollar Exchange Rate as a Credit Supply Channel: Evidence from Firm-Level Exports</em>. American Finance Association.<br>
 Egemen Eren, Semyon Malamud: <em>Dominant Currency Debt</em>. American Finance Association.</p>
-<p><strong>2019</strong> George Panayotov: <em>Global Risks in the Currency Market</em>. European Finance Association.<br>
+<p><span class="cv-year">2019</span> George Panayotov: <em>Global Risks in the Currency Market</em>. European Finance Association.<br>
 Robert Dittmar, Alex Hsu, Guillaume Roussellet, Peter Simasek: <em>Default Risk and the Pricing of U.S. Sovereign Bonds</em>. HEC-McGill Winter Finance Workshop.</p>
-<p><strong>2018</strong> Winston Wei Dou, Adrien Verdelhan: <em>The Volatility of International Capital Flows and Foreign Assets</em>. European Finance Association.</p>
+<p><span class="cv-year">2018</span> Winston Wei Dou, Adrien Verdelhan: <em>The Volatility of International Capital Flows and Foreign Assets</em>. European Finance Association.</p>
 </section>
 <section id="professional-activities" class="level1">
 <h1>Professional Activities</h1>
-<section id="initiatives" class="level2">
-<h2 class="anchored" data-anchor-id="initiatives">Initiatives</h2>
+<p><span id="initiatives" class="cv-label">Initiatives</span></p>
 <p>Co-Organizer, <a href="https://www.youtube.com/channel/UCvZ7i-8ID9fmpTslRdsbHQw">Online International Finance &amp; Macro Seminar (2020–2021)</a></p>
-</section>
-<section id="program-committees" class="level2">
-<h2 class="anchored" data-anchor-id="program-committees">Program Committees</h2>
+<p><span id="program-committees" class="cv-label">Program Committees</span></p>
 <p>Western Finance Association (2021–), European Finance Association (2021–), China Financial Research Conference (2021–), Midwest Finance Association (2020, 2026–), Symposium on Foreign Exchange Markets (2025–), International Finance Society Conference (2026–), SFS Cavalcade North America (2026–), Vienna Symposium on Foreign Exchange Markets (2020–2023).</p>
-</section>
-<section id="refereeing" class="level2">
-<h2 class="anchored" data-anchor-id="refereeing">Refereeing</h2>
+<p><span id="refereeing" class="cv-label">Refereeing</span></p>
 <p><em>American Economic Review, Econometrica, European Economic Review, Journal of Banking and Finance, Journal of Finance, Journal of Financial Economics, Journal of Financial and Quantitative Analysis, Journal of Monetary Economics, Journal of International Economics, Journal of Political Economy, National Science Foundation, Review of Economic Dynamics, Quarterly Journal of Economics, Review of Finance, Review of Financial Studies, Management Science</em>.</p>
-</section>
-<section id="doctoral-students" class="level2">
-<h2 class="anchored" data-anchor-id="doctoral-students">Doctoral Students</h2>
+<p><span id="doctoral-students" class="cv-label">Doctoral Students</span></p>
 <p>Jialu Sun, Siye Bae, Yudan Ying (2027), Oguri Junko (2027), Sun Yong Kim (2024), Zefeng Chen (2021), Shixiang Xia (2020).</p>
-</section>
-<section id="predoctoral-research-assistant-placements" class="level2">
-<h2 class="anchored" data-anchor-id="predoctoral-research-assistant-placements">Pre–Doctoral Research Assistant Placements</h2>
+<p><span id="predoctoral-research-assistant-placements" class="cv-label">Pre–Doctoral Research Assistant Placements</span></p>
 <p>Stanford GSB (2025), Chicago Booth (2023), Northwestern Kellogg (2022), Yale School of Management (2020).</p>
-</section>
 </section>
 <section id="teaching" class="level1">
 <h1>Teaching</h1>
-<p><strong>Kellogg School of Management, Northwestern University</strong></p>
-<p><strong>2023–</strong> FINC 585-2, Theoretical Asset Pricing (PhD), Co-Taught with Dimitris Papanikolaou.</p>
-<p><strong>2023–</strong> FINC 585-3, Empirical Asset Pricing (PhD), Co-Taught with Torben Andersen.</p>
-<p><strong>2018–</strong> FINC 430, Finance I (MBA).</p>
-<p><strong>2018–2023</strong> BUS INST 304, Corporate Finance (Undergraduate).</p>
-<p><strong>Stanford Graduate School of Business</strong>, as Teaching Assistant</p>
-<p><strong>2017–2018</strong> FIN 305, Capital Markets and Institutional Investing (MBA).</p>
-<p><strong>2015–2017</strong> FIN 310, Finance – Advanced (MBA).</p>
+<p><span class="cv-label">Kellogg School of Management, Northwestern University</span></p>
+<p><span class="cv-year">2023–</span> FINC 585-2, Theoretical Asset Pricing (PhD), Co-Taught with Dimitris Papanikolaou.</p>
+<p><span class="cv-year">2023–</span> FINC 585-3, Empirical Asset Pricing (PhD), Co-Taught with Torben Andersen.</p>
+<p><span class="cv-year">2018–</span> FINC 430, Finance I (MBA).</p>
+<p><span class="cv-year">2018–2023</span> BUS INST 304, Corporate Finance (Undergraduate).</p>
+<p><span class="cv-label">Stanford Graduate School of Business, as Teaching Assistant</span></p>
+<p><span class="cv-year">2017–2018</span> FIN 305, Capital Markets and Institutional Investing (MBA).</p>
+<p><span class="cv-year">2015–2017</span> FIN 310, Finance – Advanced (MBA).</p>
 
 
 </section>
 
 </main> <!-- /main -->
+<script>
+
+(() => {
+
+  const toc = document.querySelector('#TOC');
+
+  if (!toc) return;
+
+  // Include the title area in the first section for Back and upward scrolling.
+
+  toc.querySelector('a[data-scroll-target]').dataset.scrollTarget = '#quarto-document-content';
+
+  const panel = toc.parentElement;
+
+  const header = document.querySelector('#quarto-header');
+
+  const titleBlock = document.querySelector('#title-block-header');
+
+  const isCV = document.body.classList.contains('cv');
+
+  if (!isCV) {
+
+    // The site home is the parent page of every article.
+
+    const home = header.querySelector('.navbar-brand[href]');
+
+    const articles = [...header.querySelectorAll('.nav-link')].find(link => link.href === home?.href);
+
+    if (articles) {
+
+      articles.classList.add('active');
+
+      articles.setAttribute('aria-current','location');
+
+    }
+
+
+
+    for (const table of document.querySelectorAll('main table')) {
+
+      if (table.closest('#glossary, .table-responsive')) continue;
+
+      const region = document.createElement('div');
+
+      region.className = 'table-scroll';
+
+      const caption = table.closest('figure')?.querySelector('figcaption');
+
+      table.before(region);
+
+      region.append(table);
+
+      const update = () => {
+
+        if (region.scrollWidth > region.clientWidth + 1) {
+
+          region.tabIndex = 0;
+
+          region.setAttribute('role','region');
+
+          region.setAttribute('aria-label',caption?.textContent.trim() || 'Scrollable table');
+
+        } else {
+
+          for (const attr of ['tabindex','role','aria-label']) region.removeAttribute(attr);
+
+        }
+
+      };
+
+      new ResizeObserver(update).observe(region);
+
+      update();
+
+    }
+
+    for (const author of titleBlock.querySelectorAll('p.author')) {
+
+      const email = author.querySelector('a[href^="mailto:"]');
+
+      const website = author.querySelector('a[href^="http"]');
+
+      if (!email && !website) continue;
+
+      if (website) author.prepend(website.textContent);
+
+      const links = document.createElement('div');
+
+      if (email) {
+
+        email.className = '';
+
+        email.textContent = 'Email';
+
+        links.append(email);
+
+      }
+
+      if (website) {
+
+        if (email) links.append(' · ');
+
+        website.textContent = 'Website';
+
+        links.append(website);
+
+      }
+
+      author.after(links);
+
+    }
+
+    const pdf = document.createElement('div');
+
+    pdf.innerHTML = '<div class="quarto-title-meta-heading">PDF</div><div class="quarto-title-meta-contents"><a>PDF version</a></div>';
+
+    const url = document.querySelector('meta[name="article-pdf"]')?.content;
+
+    const download = pdf.querySelector('a');
+
+    if (url) download.href = url;
+
+    else {
+
+      const status = document.createElement('span');
+
+      status.className = 'pdf-status';
+
+      status.textContent = 'Not yet available';
+
+      download.replaceWith(status);
+
+    }
+
+    titleBlock.querySelector('.quarto-title-meta')?.append(pdf);
+
+  }
+
+
+
+  const running = document.createElement('a');
+
+  running.className = 'running-title';
+
+  running.href = '#title-block-header';
+
+  running.textContent = titleBlock.querySelector('h1').textContent;
+
+  running.title = running.textContent;
+
+  header.querySelector('.navbar-brand-container').after(running);
+
+  // The outline reaches its sticky position when the first heading crosses this line.
+
+  const opening = document.querySelector('main > section');
+
+  if (opening) new IntersectionObserver(() => {
+
+    running.classList.toggle('shown', opening.getBoundingClientRect().top < 97);
+
+  }, {rootMargin:'-96px 0px 0px 0px',threshold:[0,1]}).observe(
+
+    opening.querySelector('h1,h2') || opening
+
+  );
+
+
+
+  const toggle = document.createElement('button');
+
+  toggle.className = 'contents-toggle';
+
+  toggle.innerHTML = 'Contents <span></span>';
+
+  toggle.setAttribute('aria-controls', panel.id);
+
+  panel.before(toggle);
+
+  new ResizeObserver(() => document.body.style.setProperty('--bar', header.offsetHeight+'px')).observe(header);
+
+
+
+  function show(open) {
+
+    toggle.setAttribute('aria-expanded', open);
+
+    panel.classList.toggle('open', open);
+
+    if (open) reveal();
+
+  }
+
+  show(false);
+
+  toggle.onclick = () => show(!panel.classList.contains('open'));
+
+  document.addEventListener('click', e => {
+
+    if (!toggle.contains(e.target) && (!panel.contains(e.target) || e.target.closest('a'))) show(false);
+
+  });
+
+  document.addEventListener('keydown', e => {
+
+    if (e.key === 'Escape' && panel.classList.contains('open')) {
+
+      show(false);
+
+      toggle.focus();
+
+    }
+
+  });
+
+
+
+  const branches = [...toc.querySelectorAll('li > ul')].map((list,i) => {
+
+    const button = document.createElement('button');
+
+    list.id ||= 'branches-'+i;
+
+    button.setAttribute('aria-controls',list.id);
+
+    button.setAttribute('aria-label','Subsections of '+list.parentElement.querySelector('a').textContent);
+
+    list.before(button);
+
+    function expand(open) {
+
+      list.dataset.open = open;
+
+      button.setAttribute('aria-expanded',open);
+
+    }
+
+    button.onclick = () => { expand(list.dataset.open !== 'true'); reveal(); };
+
+    return {list,expand};
+
+  });
+
+
+
+  // Follow Quarto's active class without installing another scroll listener.
+
+  let previous, main;
+
+  // Start beside the opening heading, then let the sticky sidebar take over.
+
+  const first = document.querySelector('main > section');
+
+  function align() {
+
+    if (first) {
+
+      const inset = first.getBoundingClientRect().top - document.querySelector('main').getBoundingClientRect().top;
+
+      panel.style.setProperty('--outline-offset', inset + 'px');
+
+    }
+
+    reveal();
+
+  }
+
+  function reveal() {
+
+    if (!previous || !panel.clientHeight) return;
+
+    // A manually collapsed branch keeps the marker beside its visible parent.
+
+    let target = previous;
+
+    while (!target.offsetHeight) {
+
+      const parent = target.closest('ul').closest('li');
+
+      if (!parent) return;
+
+      target = parent.querySelector('a');
+
+    }
+
+    const link = target.getBoundingClientRect(), box = panel.getBoundingClientRect();
+
+    const y = link.top - toc.getBoundingClientRect().top + parseFloat(getComputedStyle(target).paddingTop)
+
+      + parseFloat(getComputedStyle(target).lineHeight) / 2 - 2;
+
+    toc.style.setProperty('--marker', y + 'px');
+
+    if (link.height && (link.top < box.top || link.bottom > box.bottom))
+
+      panel.scrollTop += link.top - box.top - panel.clientHeight / 2;
+
+  }
+
+  function sync() {
+
+    const link = toc.querySelector('a.active');
+
+    if (!link || link === previous) return;
+
+    previous?.removeAttribute('aria-current');
+
+    previous = link;
+
+    link.setAttribute('aria-current','location');
+
+    toggle.firstElementChild.textContent = link.textContent;
+
+    const root = link.closest('#TOC > ul > li');
+
+    if (main !== root) {
+
+      main = root;
+
+      branches.forEach(({list,expand}) => expand(main.contains(list)));
+
+    }
+
+    reveal();
+
+  }
+
+  new MutationObserver(sync).observe(toc,{subtree:true,attributes:true,attributeFilter:['class']});
+
+  sync();
+
+  const layout = new ResizeObserver(align);
+
+  layout.observe(toc);
+
+  layout.observe(document.querySelector('#title-block-header'));
+
+  layout.observe(panel);
+
+  align();
+
+})();
+
+</script>
+
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
