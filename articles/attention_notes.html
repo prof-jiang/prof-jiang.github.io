@@ -2553,6 +2553,25 @@ border-color:#e7beb6;
 border-left-color:#aa4939;
 color:#752e24;
 }</style>
+<style type="text/css">body.profile main.content {grid-column:1/-1;width:min(100% - 48px, 1120px);max-width:none;margin-inline:auto;display:grid;grid-template-columns:clamp(200px, 26vw, 300px) minmax(0,1fr);column-gap:clamp(32px, 4vw, 56px);align-items:start;}.profile main.content > #title-block-header { display:none }
+.profile main.content > * { grid-column:2; min-width:0 }.profile main.content > .profile-visuals {grid-column:1;grid-row:1 / span 2;display:grid;gap:1.6rem;}.profile-visuals p, .profile-details p:last-child { margin:0 }.profile-visuals img { width:100%; height:auto; display:block; margin:auto }.profile-visuals p:nth-child(n+3) img { width:94% }.profile-details { font:15px/1.55 var(--sans); color:#41494f; overflow-wrap:anywhere }.profile-details p { margin-bottom:1rem }.profile-details p:not(:last-child) { font:16px/1.6 var(--serif); color:#282828 }.profile main section p { margin-bottom:1rem }.profile main section:not(:first-of-type) a { color:#263e50 }.research #title-block-header { margin-bottom:1rem }.research main > p { max-width:660px; margin:0 auto 2rem; font:15px/1.55 var(--sans) }.research .paper { margin:1.35rem 0; break-inside:avoid }.research .paper p { margin:0; font:15px/1.55 var(--sans); color:#525c63 }.research .paper p:first-child { font:17px/1.6 var(--serif); margin-bottom:.22rem }.research .paper p:first-child a { color:#282828 }.research .paper p a:hover { color:#104764 }.research main blockquote { margin:1.2rem 0 1.8rem }@media(max-width:740px) {body.profile main.content { display:block; width: min(100% - 36px, 660px) }.profile main.content > .profile-visuals {grid-template-columns:40% 1fr;align-items:center;gap:12px 6%;max-width:360px;margin-bottom:1.5rem;}.profile-visuals p:first-child { grid-row:1 / span 3 }.research main > p { font-size:clamp(13px,4vw,15px) }.profile-details p { margin-bottom:.75rem }}@media(min-width:992px) and (max-width:1199px) {.reading #quarto-header .running-title { white-space:normal; line-height:1.25; text-wrap:balance }}.research main ol { padding-inline-start:2em; margin-block:1.35rem }.research main ol > li { margin-bottom:1.35rem; padding-inline-start:.18em }.research main ol .paper { margin:0 }.research main ol > li::marker { font:17px/1.6 var(--serif); color:#525c63 }.quarto-listing div.quarto-post h3.listing-title { font:400 17px/1.6 var(--serif) }.books main > p { width:100%; max-width:660px; margin:0 auto 1rem }.books main > section:first-of-type { margin-top:1.5rem }.books main ol { padding-inline-start:2em }.books main ol li { margin:0 0 1rem; padding-left:.25rem }.books main ol p { margin:0 }.books main li::marker, .book-author { font:15px/1.55 var(--sans); color:#525c63 }.trivia main section { display:flow-root }
+.trivia-pair {
+display:grid;
+grid-template-columns:minmax(0,1fr) 120px;
+gap:1.5rem;
+align-items:center;
+margin-bottom:1.25rem;
+}
+.trivia-pair.cello-pair { align-items:start; grid-template-columns:minmax(0,1fr) 36% }
+.trivia-pair > p { margin:0 }
+.trivia-pair > p:first-child { grid-area:1 / 2 }
+.trivia-pair img { display:block; width:100%; height:auto }
+@media(max-width:540px) {
+.trivia-pair { display:flow-root }
+.trivia-pair > p:first-child { float:right; width:26%; margin:0 0 .5rem .8rem }
+.trivia-pair.cello-pair > p:first-child { width:43% }
+}
+</style>
 </head>
 
 <body class="floating nav-fixed reading slimcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -2572,16 +2591,28 @@ color:#752e24;
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="https://sites.google.com/view/profjiang"> 
-<span class="menu-text">Main Site</span></a>
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../index.html"> 
+    <a class="nav-link" href="../research.html"> 
+<span class="menu-text">Research</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../articles.html"> 
 <span class="menu-text">Articles</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../cv.html"> 
 <span class="menu-text">Curriculum Vitae</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../books.html"> 
+<span class="menu-text">Great Books</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../trivia.html"> 
+<span class="menu-text">Trivia</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -3623,15 +3654,13 @@ Zhengyang Jiang, Dec 2026.</code></pre>
 
   const titleBlock = document.querySelector('#title-block-header');
 
-  const isCV = document.body.classList.contains('cv');
+  if (!document.body.matches('.cv, .research, .books, .trivia')) {
 
-  if (!isCV) {
+    const articles = [...header.querySelectorAll('.nav-link')].find(
 
-    // The site home is the parent page of every article.
+      link => link.textContent.trim() === 'Articles'
 
-    const home = header.querySelector('.navbar-brand[href]');
-
-    const articles = [...header.querySelectorAll('.nav-link')].find(link => link.href === home?.href);
+    );
 
     if (articles) {
 
@@ -3644,9 +3673,14 @@ Zhengyang Jiang, Dec 2026.</code></pre>
 
 
     // Also support plain Markdown notes immediately following a Quarto float.
+
     for (const note of document.querySelectorAll('main :is(.quarto-float, figure, table) + p')) {
+
       if (/^Notes?[.:]/.test(note.textContent.trim())) note.classList.add('exhibit-note');
+
     }
+
+
 
     for (const table of document.querySelectorAll('main table')) {
 
